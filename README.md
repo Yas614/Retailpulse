@@ -121,4 +121,4 @@ Models are evaluated with a time-based split and rolling-origin validation using
 
 Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Built by [your name] with Python, pandas, matplotlib, seaborn and Jupyter.
+Built by [yasmin] with Python, pandas, matplotlib, seaborn and Jupyter.
