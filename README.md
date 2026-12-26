@@ -1,6 +1,12 @@
 # RetailPulse
 
-Retail sales analysis, customer segmentation and daily demand forecasting for the UCI Online Retail II dataset. The project includes a Python cleaning pipeline, exploratory notebooks and a Streamlit dashboard.
+Retail sales analysis, customer segmentation and daily demand forecasting for the UCI Online Retail II dataset. The project includes a Python cleaning pipeline, exploratory notebooks and a deployed Streamlit dashboard.
+
+**Live dashboard:** [retailpulse.streamlit.app](https://retailpulse-8ojqi7scg7bzmm8oqnqsgm.streamlit.app/)
+
+If the app has been idle it may need a minute to wake up.
+
+<!-- TODO: save a screenshot as reports/figures/dashboard_overview.png, then add this line under the link: ![Dashboard overview](reports/figures/dashboard_overview.png) -->
 
 ## Findings
 
@@ -26,10 +32,21 @@ RFM measures recency, frequency and monetary value for identified customers. Rec
 
 The forecasting experiment uses trading days and compares simple baselines, linear regression, random forest and Holt-Winters. Lag features use earlier observations. The holdout evaluates one day ahead predictions with previous test days' actual values available as history. The saved scores compare models on the same period, which also informed model choice.
 
+## Dashboard
+
+The dashboard is deployed on Streamlit Community Cloud from `app/dashboard.py` and has three tabs:
+
+- **Overview:** gross sales, returns, net sales, orders and average order value, with date and country filters, monthly net sales (partial months flagged), sales by weekday and top countries.
+- **Products and customers:** top products by revenue or units, and RFM segments by share of customers and share of net sales.
+- **Forecast:** actual against forecast for the test period and the full model comparison.
+
+The app never reads the raw data. It reads only the small files in `dashboard_data/`, which `src/build_dashboard_data.py` builds from the cleaned data and checks against the figures in this README. The deployed app installs its own lean dependencies from `app/requirements.txt`.
+
 ## Project layout
 
 ```text
 app/dashboard.py              Streamlit dashboard
+app/requirements.txt          Lean dependencies used by the deployed app
 src/clean.py                  Raw data cleaning and cancellation matching
 src/data_loader.py            Shared loading and aggregation functions
 src/rfm.py                    Customer scoring and segmentation
@@ -40,9 +57,19 @@ dashboard_data/               Small files consumed by the dashboard
 reports/figures/              Saved analysis figures
 data/raw/                     Downloaded workbook
 data/processed/               Generated cleaned CSV
+requirements.txt              Full dependencies for the notebooks and scripts
+```
+
+Data flow:
+
+```text
+data/raw -> src/clean.py -> data/processed/cleaned_data.csv
+         -> src/build_dashboard_data.py -> dashboard_data/*.csv -> app/dashboard.py
 ```
 
 ## Run locally
+
+<!-- TODO: add a line here: Tested with Python <version>. -->
 
 1. Create a virtual environment and install dependencies.
 
