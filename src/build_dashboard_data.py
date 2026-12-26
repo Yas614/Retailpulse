@@ -1,7 +1,4 @@
 #Turn the big cleaned CSV into the small files the dashboard reads.
-
-
-
 import json
 from datetime import datetime, timezone
 from pathlib import Path
