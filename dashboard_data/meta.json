@@ -1,0 +1,10 @@
+{
+  "first_date": "2010-12-01",
+  "last_date": "2011-12-09",
+  "gross_purchases": 9837971.87,
+  "returns_value": 336486.8,
+  "rfm_customers": 4320,
+  "test_start": "2011-10-02",
+  "test_end": "2011-12-09",
+  "built_at": "2026-12-13 22:13 UTC"
+}
